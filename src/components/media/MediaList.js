@@ -62,6 +62,7 @@ function MediaList({ onMediaUpdated }) {
           <MediaCard
             key={media.id}
             media={media}
+            mediaList={mediaList}
             onDelete={handleDelete}
             onUpdate={onMediaUpdated}
           />
@@ -72,4 +73,3 @@ function MediaList({ onMediaUpdated }) {
 }
 
 export default MediaList;
-

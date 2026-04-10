@@ -1,0 +1,167 @@
+.midi-preview {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fffdf7 0%, #fff 100%);
+  border: 1px solid #fde68a;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.midi-preview-status {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.midi-preview-error {
+  background: #fee2e2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.midi-preview-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-midi-control {
+  flex: 0 0 auto;
+  background: #92400e;
+  color: white;
+}
+
+.btn-midi-control:hover {
+  background: #78350f;
+}
+
+.btn-midi-control-secondary {
+  background: #fff;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+.btn-midi-control-secondary:hover {
+  background: #fffbeb;
+}
+
+.midi-preview-time,
+.midi-preview-summary {
+  font-size: 12px;
+  color: var(--text);
+}
+
+.midi-preview-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.midi-preview-scrubber {
+  width: 100%;
+}
+
+.midi-keyboard {
+  position: relative;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.midi-keyboard-white {
+  display: flex;
+  min-width: max-content;
+}
+
+.midi-keyboard-black {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  min-width: max-content;
+  pointer-events: none;
+}
+
+.midi-key {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-radius: 0 0 8px 8px;
+  transition: all 0.12s ease;
+}
+
+.midi-key span {
+  font-size: 10px;
+  line-height: 1;
+  margin-bottom: 8px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  user-select: none;
+}
+
+.midi-key-white {
+  width: 34px;
+  height: 140px;
+  background: linear-gradient(180deg, #fff 0%, #f8fafc 100%);
+  border: 1px solid #d1d5db;
+  color: #475569;
+}
+
+.midi-key-white.active {
+  background: linear-gradient(180deg, #fef3c7 0%, #f59e0b 100%);
+  color: #78350f;
+  transform: translateY(1px);
+  box-shadow: inset 0 -8px 18px rgba(255, 255, 255, 0.35);
+}
+
+.midi-key-black,
+.midi-key-gap {
+  width: 34px;
+}
+
+.midi-key-black {
+  margin-left: -11px;
+  margin-right: -11px;
+  width: 22px;
+  height: 88px;
+  background: linear-gradient(180deg, #1f2937 0%, #020617 100%);
+  border: 1px solid #111827;
+  z-index: 2;
+  color: #e2e8f0;
+}
+
+.midi-key-black span {
+  margin-bottom: 10px;
+}
+
+.midi-key-black.active {
+  background: linear-gradient(180deg, #38bdf8 0%, #0f172a 100%);
+  color: white;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+}
+
+@media (max-width: 768px) {
+  .midi-key-white {
+    width: 28px;
+    height: 124px;
+  }
+
+  .midi-key-black,
+  .midi-key-gap {
+    width: 28px;
+  }
+
+  .midi-key-black {
+    width: 18px;
+    height: 78px;
+    margin-left: -9px;
+    margin-right: -9px;
+  }
+}

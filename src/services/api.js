@@ -1,14 +1,15 @@
 import axios from 'axios';
 
-const API_BASE_URL = 'http://localhost:8080/api';
+const API_BASE_URL = process.env.REACT_APP_API_URL || '/api';
 
 // Create axios instance — credentials sent so httpOnly JWT cookie is included
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
   withCredentials: true,
-  headers: {
-    'Content-Type': 'application/json',
-  },
+});
+
+const proxyClient = axios.create({
+  withCredentials: true,
 });
 
 // Redirect to auth on expired/invalid session
@@ -48,6 +49,32 @@ export const mediaAPI = {
   getAll: () => apiClient.get('/media'),
 
   getById: (id) => apiClient.get(`/media/${id}`),
+
+  analyze: (id) => apiClient.get(`/media/${id}/analyze`),
+
+  compare: (id, otherId) => apiClient.get(`/media/${id}/analyze/compare/${otherId}`),
+
+  downloadPianoMidi: (id, otherId) =>
+    apiClient.get(`/media/${id}/analyze/compare/${otherId}/piano-midi`, {
+      responseType: 'blob',
+    }),
+
+  findMatches: (id) => apiClient.get(`/media/${id}/analyze/matches`),
+
+  analyzeUpload: (file, timestamp) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    return proxyClient.post('/proxy/audio-check', formData, {
+      params: { timestamp },
+    });
+  },
+
+  compareUploads: (fileA, fileB) => {
+    const formData = new FormData();
+    formData.append('fileA', fileA);
+    formData.append('fileB', fileB);
+    return proxyClient.post('/proxy/audio-compare', formData);
+  },
 
   create: (media, file) => {
     if (file) {
